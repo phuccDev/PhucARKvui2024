@@ -1,0 +1,332 @@
+{
+  "targets": [
+    {
+      "isStage": true,
+      "name": "Stage",
+      "variables": {
+        "score": ["Điểm", 0],
+        "enemyCount": ["Địch còn lại", 8],
+        "gameState": ["Trạng thái", "playing"]
+      },
+      "lists": {},
+      "broadcasts": {
+        "startbattle": "startbattle",
+        "enemyhit": "enemyhit",
+        "gameover": "gameover",
+        "victory": "victory"
+      },
+      "blocks": {},
+      "comments": {},
+      "currentCostume": 0,
+      "costumes": [
+        {
+          "name": "WW2 Map",
+          "dataFormat": "svg",
+          "assetId": "cd21514d0531fdffb22204e0ec5ed84a",
+          "md5ext": "cd21514d0531fdffb22204e0ec5ed84a.svg",
+          "rotationCenterX": 240,
+          "rotationCenterY": 180
+        }
+      ],
+      "sounds": [],
+      "volume": 100,
+      "layerOrder": 0,
+      "tempo": 60,
+      "videoTransparency": 50,
+      "videoState": "on",
+      "textToSpeechLanguage": null
+    },
+    {
+      "isStage": false,
+      "name": "Soldier",
+      "variables": {
+        "hp": ["HP", 100],
+        "ammo": ["Đạn", 30]
+      },
+      "lists": {},
+      "broadcasts": {},
+      "blocks": {
+        "event_greenflag": {
+          "opcode": "event_whenflagclicked",
+          "next": "soldier_setup",
+          "parent": null,
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": true,
+          "x": -120,
+          "y": -20
+        },
+        "soldier_setup": {
+          "opcode": "motion_gotoxy",
+          "next": "soldier_forever",
+          "parent": "event_greenflag",
+          "inputs": {
+            "X": [1, [4, -150]],
+            "Y": [1, [4, -100]]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "soldier_forever": {
+          "opcode": "control_forever",
+          "next": null,
+          "parent": "soldier_setup",
+          "inputs": {
+            "SUBSTACK": [2, "movement_if"]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "movement_if": {
+          "opcode": "control_if",
+          "next": "move_right_if",
+          "parent": "soldier_forever",
+          "inputs": {
+            "CONDITION": [2, "left_pressed"],
+            "SUBSTACK": [2, "move_left"]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "left_pressed": {
+          "opcode": "sensing_keypressed",
+          "next": null,
+          "parent": "movement_if",
+          "inputs": {
+            "KEY_OPTION": [1, [10, "left arrow"]]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "move_left": {
+          "opcode": "motion_changexby",
+          "next": null,
+          "parent": "movement_if",
+          "inputs": {
+            "DX": [1, [4, -5]]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "move_right_if": {
+          "opcode": "control_if",
+          "next": "shoot_if",
+          "parent": "movement_if",
+          "inputs": {
+            "CONDITION": [2, "right_pressed"],
+            "SUBSTACK": [2, "move_right"]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "right_pressed": {
+          "opcode": "sensing_keypressed",
+          "next": null,
+          "parent": "move_right_if",
+          "inputs": {
+            "KEY_OPTION": [1, [10, "right arrow"]]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "move_right": {
+          "opcode": "motion_changexby",
+          "next": null,
+          "parent": "move_right_if",
+          "inputs": {
+            "DX": [1, [4, 5]]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "shoot_if": {
+          "opcode": "control_if",
+          "next": null,
+          "parent": "move_right_if",
+          "inputs": {
+            "CONDITION": [2, "space_pressed"],
+            "SUBSTACK": [2, "broadcast_enemyhit"]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "space_pressed": {
+          "opcode": "sensing_keypressed",
+          "next": null,
+          "parent": "shoot_if",
+          "inputs": {
+            "KEY_OPTION": [1, [10, "space"]]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "broadcast_enemyhit": {
+          "opcode": "event_broadcast",
+          "next": null,
+          "parent": "shoot_if",
+          "inputs": {
+            "BROADCAST_INPUT": [1, [11, "enemyhit", "enemyhit"]]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        }
+      },
+      "comments": {},
+      "currentCostume": 0,
+      "costumes": [
+        {
+          "name": "allied_soldier",
+          "dataFormat": "svg",
+          "assetId": "bcf454acf82e4504149f7ffe07081dbc",
+          "md5ext": "bcf454acf82e4504149f7ffe07081dbc.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 50
+        }
+      ],
+      "sounds": [],
+      "volume": 100,
+      "layerOrder": 1,
+      "visible": true,
+      "x": -150,
+      "y": -100,
+      "size": 90,
+      "direction": 90,
+      "draggable": false,
+      "rotationStyle": "left-right"
+    },
+    {
+      "isStage": false,
+      "name": "Enemy",
+      "variables": {
+        "enemyHP": ["Enemy HP", 20]
+      },
+      "lists": {},
+      "broadcasts": {},
+      "blocks": {
+        "enemy_whenflag": {
+          "opcode": "event_whenflagclicked",
+          "next": "enemy_spawn",
+          "parent": null,
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": true,
+          "x": 200,
+          "y": 10
+        },
+        "enemy_spawn": {
+          "opcode": "motion_gotoxy",
+          "next": null,
+          "parent": "enemy_whenflag",
+          "inputs": {
+            "X": [1, [4, 180]],
+            "Y": [1, [4, -90]]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "on_enemyhit": {
+          "opcode": "event_whenbroadcastreceived",
+          "next": "enemy_change_hp",
+          "parent": null,
+          "inputs": {},
+          "fields": {
+            "BROADCAST_OPTION": ["enemyhit", "enemyhit"]
+          },
+          "shadow": false,
+          "topLevel": true,
+          "x": 210,
+          "y": 180
+        },
+        "enemy_change_hp": {
+          "opcode": "data_changevariableby",
+          "next": "enemy_if_dead",
+          "parent": "on_enemyhit",
+          "inputs": {
+            "VALUE": [1, [4, -10]]
+          },
+          "fields": {
+            "VARIABLE": ["Enemy HP", "enemyHP"]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "enemy_if_dead": {
+          "opcode": "control_if",
+          "next": null,
+          "parent": "enemy_change_hp",
+          "inputs": {
+            "CONDITION": [2, "enemy_hp_low"],
+            "SUBSTACK": [2, "enemy_hide"]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "enemy_hp_low": {
+          "opcode": "operator_lt",
+          "next": null,
+          "parent": "enemy_if_dead",
+          "inputs": {
+            "OPERAND1": [3, [12, "enemyHP", "enemyHP"], [10, "0"]],
+            "OPERAND2": [1, [4, 1]]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "enemy_hide": {
+          "opcode": "looks_hide",
+          "next": null,
+          "parent": "enemy_if_dead",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        }
+      },
+      "comments": {},
+      "currentCostume": 0,
+      "costumes": [
+        {
+          "name": "axis_soldier",
+          "dataFormat": "svg",
+          "assetId": "09dc888b0b7df19f70d81588ae73420e",
+          "md5ext": "09dc888b0b7df19f70d81588ae73420e.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50
+        }
+      ],
+      "sounds": [],
+      "volume": 100,
+      "layerOrder": 2,
+      "visible": true,
+      "x": 180,
+      "y": -90,
+      "size": 90,
+      "direction": -90,
+      "draggable": false,
+      "rotationStyle": "left-right"
+    }
+  ],
+  "monitors": [],
+  "extensions": [],
+  "meta": {
+    "semver": "3.0.0",
+    "vm": "0.2.0",
+    "agent": "GPT-5.3-Codex"
+  }
+}
